@@ -329,16 +329,14 @@ function resizeImage(file, maxDim, quality){
   });
 }
 
-/* ===================== SLIKE (ImgBB) ===================== */
-const IMGBB_API_KEY = '601149311b1536ee89b01d92e3a22611';
-async function uploadToImgbb(dataUrl){
-  const base64 = dataUrl.split(',')[1] || dataUrl;
-  const form = new FormData();
-  form.append('image', base64);
-  const res = await fetch('https://api.imgbb.com/1/upload?key='+IMGBB_API_KEY, {method:'POST', body: form});
-  const json = await res.json();
-  if(json && json.success && json.data && json.data.url) return json.data.url;
-  throw new Error((json && json.error && json.error.message) || 'ImgBB otpremanje nije uspjelo');
+/* ===================== SLIKE (Firebase Storage) ===================== */
+async function uploadToFirebaseStorage(dataUrl, kind){
+  const idField = document.getElementById('f_id');
+  const pcId = (idField && idField.value.trim()) || ('tmp-' + Date.now());
+  const path = 'postcards/' + pcId + '/' + kind + '-' + Date.now() + '.jpg';
+  const ref = storage.ref(path);
+  await ref.putString(dataUrl, 'data_url', {contentType: 'image/jpeg'});
+  return await ref.getDownloadURL();
 }
 
 function refreshAdminCategorySelect(){
@@ -358,15 +356,15 @@ async function handleFileSelect(e,kind){
   if(!file) return;
   const map = {front:'prevFront',back:'prevBack',today:'prevToday'};
   const el = document.getElementById(map[kind]);
-  el.innerHTML = 'Otpremanje na ImgBB…';
+  el.innerHTML = 'Otpremanje slike…';
   try{
     const resized = await resizeImage(file);
-    const url = await uploadToImgbb(resized);
+    const url = await uploadToFirebaseStorage(resized, kind);
     currentImages[kind] = url;
     updateUploadPreview(kind);
   }catch(err){
     console.error(err);
-    alert('Greška pri otpremanju slike na ImgBB. Provjerite internet konekciju i probajte ponovo.');
+    alert('Greška pri otpremanju slike. Provjerite internet konekciju i probajte ponovo.');
     updateUploadPreview(kind);
   }
 }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20260924a">
+<link rel="stylesheet" href="style.css?v=20261030a">
 </head>
 <body>
 
@@ -171,7 +171,7 @@
   </section>
 
   <section id="adminListSection" style="padding-top:0;display:none;">
-    <div class="admin-note">Podaci se čuvaju u Firebase bazi (Firestore) — vidljivi svima, na svim uređajima. Slike se otpremaju na ImgBB i samo se njihov link čuva u bazi.</div>
+    <div class="admin-note">Podaci se čuvaju u Firebase bazi (Firestore) — vidljivi svima, na svim uređajima. Slike se otpremaju na Firebase Storage i samo se njihov link čuva u bazi.</div>
     <div class="gallery-toolbar">
       <button class="btn" onclick="openAdminForm()">+ Nova razglednica</button>
       <select id="adminSort" onchange="renderAdminTable()">
@@ -272,7 +272,7 @@
         <li>O kolekciji</li>
       </ul></div>
     </div>
-    <div class="footer-note"><span>© 2026 Banja Luka — nekad i danas</span><span>Podaci: Firebase · Slike: ImgBB</span></div>
+    <div class="footer-note"><span>© 2026 Banja Luka — nekad i danas</span><span>Podaci i slike: Firebase</span></div>
   </div>
 </footer>
 
@@ -295,9 +295,10 @@
 <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-storage-compat.js"></script>
 <script src="firebase-init.js"></script>
 <script src="qrcode.js?v=20260919a"></script>
-<script src="data.js?v=20260924a"></script>
+<script src="data.js?v=20261030a"></script>
 <script src="app.js?v=20260919b"></script>
 </body>
 </html>

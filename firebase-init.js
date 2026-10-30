@@ -12,9 +12,12 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 
-// Firestore — čuva podatke o razglednicama (bez slika, one idu na ImgBB)
+// Firestore — čuva podatke o razglednicama (bez slika, one idu na Firebase Storage)
 const db = firebase.firestore();
 const POSTCARDS_COLLECTION = 'postcards';
 
 // Auth — samo prijavljeni korisnik (ti) može mijenjati podatke
 const auth = firebase.auth();
+
+// Storage — čuva same slike (prednja/poleđina/danas)
+const storage = firebase.storage();
