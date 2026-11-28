@@ -283,6 +283,7 @@ function renderTimeline(){
       <div class="vtl-diamond">
         <div class="vtl-label">${p} <span class="vtl-count">(${label})</span></div>
         <div class="vtl-diamond-mask">${thumb}</div>
+        <div class="vtl-cta">Pogledaj u galeriji →</div>
       </div>
     </div>`;
   }).join('');
