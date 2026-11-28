@@ -91,7 +91,12 @@ function pcCardHtml(pc){
   const c = catInfo(pc.cat);
   return `<div class="pc-card" onclick="openDetail('${pc.id}')">
     <div class="pc-photo">${mediaFor(pc,'before')}<span class="badge">${c.name}</span>${pc.todayImg?'<span class="badge nd">nekad/danas</span>':''}</div>
-    <div class="pc-body"><div class="pc-title">${pc.title}</div><div class="pc-meta"><span>${pc.loc||''}</span><span>${pc.year||''}</span></div><div class="pc-id">${pc.id}</div></div>
+    <div class="pc-body">
+      <div class="pc-title">${pc.title}</div>
+      <div class="pc-meta"><span>${pc.loc||''}</span><span>${pc.year||''}</span></div>
+      <div class="pc-id">${pc.id}</div>
+      <button class="pc-detail-btn" onclick="event.stopPropagation();openDetail('${pc.id}')">Pogledaj detalje ove razglednice →</button>
+    </div>
   </div>`;
 }
 
