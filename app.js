@@ -258,18 +258,33 @@ function openMap(){
 }
 
 /* ===================== VREMENSKA LINIJA ===================== */
-let activePeriod = null;
 function renderTimeline(){
   const list = publicList();
   const rail = document.getElementById('timelineRailFull');
-  rail.innerHTML = periods().map(p=>{
-    const n = list.filter(x=>x.period===p).length;
-    return `<div class="tl-full-node ${p===activePeriod?'active':''}" onclick="goTimelinePeriod('${p}')"><div class="tl-full-dot"></div><div class="yr">${p}</div><div class="ct">${n} razgl.</div></div>`;
-  }).join('') + `<div class="tl-full-node ${activePeriod===null?'active':''}" onclick="goTimelinePeriod(null)"><div class="tl-full-dot"></div><div class="yr">Sve</div><div class="ct">${list.length} razgl.</div></div>`;
-  const shown = activePeriod ? list.filter(p=>p.period===activePeriod) : list;
-  document.getElementById('timelineGrid').innerHTML = shown.map(pcCardHtml).join('');
+  const per = periods();
+  if(!per.length){
+    rail.innerHTML = '<div class="empty-state">Dodajte razglednice u admin panelu da bi se prikazala vremenska linija.</div>';
+    return;
+  }
+  rail.innerHTML = per.map(p=>{
+    const items = list.filter(x=>x.period===p);
+    const rep = items.find(x=>x.frontImg) || items[0];
+    const thumb = rep ? mediaFor(rep,'before') : '';
+    const n = items.length;
+    const label = n+' razglednic'+(n===1?'a':(n%10>=2&&n%10<=4&&(n<10||n>20)?'e':'a'));
+    return `<div class="vtl-item" onclick="goToGalleryByPeriod('${p}')">
+      <div class="vtl-line"><span class="vtl-dot"></span></div>
+      <div class="vtl-thumb">${thumb}</div>
+      <div class="vtl-info"><div class="vtl-year">${p}</div><div class="vtl-count">${label}</div></div>
+      <svg class="vtl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </div>`;
+  }).join('');
 }
-function goTimelinePeriod(p){ activePeriod = p; showView('timeline'); }
+function goToGalleryByPeriod(period){
+  showView('gallery');
+  document.getElementById('fPeriod').value = period;
+  applyFilters();
+}
 
 /* ===================== SLIDER ===================== */
 function dragSlider(input,beforeId,afterId){
