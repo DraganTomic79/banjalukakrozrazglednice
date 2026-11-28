@@ -176,11 +176,11 @@ dl.spec dd{margin:0;font-weight:500;}
 .vtl-item:nth-child(even)::before{right:50%;}
 .vtl-item::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--sepia);transform:translate(-50%,-50%);z-index:2;}
 .vtl-item:hover::after{background:var(--red);border-color:var(--red);}
-.vtl-content{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;}
+.vtl-content{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;}
 .vtl-item:nth-child(odd) .vtl-content{grid-column:3;justify-self:start;}
 .vtl-item:nth-child(even) .vtl-content{grid-column:1;justify-self:end;}
-.vtl-diamond{width:128px;height:128px;flex-shrink:0;}
-.vtl-diamond-mask{width:100%;height:100%;overflow:hidden;transform:rotate(45deg);border:2px solid var(--sepia);background:var(--card);box-shadow:var(--shadow);position:relative;}
+.vtl-diamond{width:182px;height:182px;flex-shrink:0;position:relative;}
+.vtl-diamond-mask{position:absolute;top:50%;left:50%;width:128px;height:128px;margin:-64px 0 0 -64px;overflow:hidden;transform:rotate(45deg);border:2px solid var(--sepia);background:var(--card);box-shadow:var(--shadow);}
 .vtl-diamond-mask img,.vtl-diamond-mask svg{position:absolute;top:50%;left:50%;width:148%;height:148%;transform:translate(-50%,-50%) rotate(-45deg);object-fit:cover;}
 .vtl-item:hover .vtl-diamond-mask{border-color:var(--red);}
 .vtl-label{min-width:0;text-align:center;font-family:var(--serif);font-weight:600;font-size:19px;}
@@ -188,8 +188,8 @@ dl.spec dd{margin:0;font-weight:500;}
 @media (max-width:900px){
   .vtl-item{grid-template-columns:1fr 40px 1fr;padding:20px 0;}
   .vtl-item::before{width:20px;}
-  .vtl-content{gap:6px;}
-  .vtl-diamond{width:72px;height:72px;}
+  .vtl-diamond{width:102px;height:102px;}
+  .vtl-diamond-mask{width:72px;height:72px;margin:-36px 0 0 -36px;}
   .vtl-label{font-size:14px;}
   .vtl-count{font-size:10.5px;}
 }
@@ -197,8 +197,8 @@ dl.spec dd{margin:0;font-weight:500;}
   .vtl-item{grid-template-columns:1fr 28px 1fr;padding:16px 0;}
   .vtl-item::before{width:14px;}
   .vtl-item::after{width:11px;height:11px;}
-  .vtl-content{gap:5px;}
-  .vtl-diamond{width:58px;height:58px;}
+  .vtl-diamond{width:82px;height:82px;}
+  .vtl-diamond-mask{width:58px;height:58px;margin:-29px 0 0 -29px;}
   .vtl-label{font-size:12px;}
   .vtl-count{font-size:9px;}
 }
