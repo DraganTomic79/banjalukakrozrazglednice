@@ -286,8 +286,7 @@ function renderTimeline(){
     const thumb = rep ? mediaFor(rep,'before') : '';
     const n = items.length;
     const label = n+' razglednic'+(n===1?'a':(n%10>=2&&n%10<=4&&(n<10||n>20)?'e':'a'));
-    const clickTarget = rep ? `openDetail('${rep.id}')` : `goToGalleryByPeriod('${p}')`;
-    return `<div class="vtl-item" onclick="${clickTarget}">
+    return `<div class="vtl-item" onclick="goToGalleryByPeriod('${p}')">
       <div class="vtl-diamond">
         <div class="vtl-label">
           <div class="vtl-year-line">${p} <span class="vtl-count">(${label})</span></div>
