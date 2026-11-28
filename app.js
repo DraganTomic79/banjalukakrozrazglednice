@@ -274,8 +274,8 @@ function renderTimeline(){
     const label = n+' razglednic'+(n===1?'a':(n%10>=2&&n%10<=4&&(n<10||n>20)?'e':'a'));
     return `<div class="vtl-item" onclick="goToGalleryByPeriod('${p}')">
       <div class="vtl-content">
+        <div class="vtl-label">${p} <span class="vtl-count">(${label})</span></div>
         <div class="vtl-diamond"><div class="vtl-diamond-mask">${thumb}</div></div>
-        <div class="vtl-info"><div class="vtl-year">${p}</div><div class="vtl-count">${label}</div></div>
       </div>
     </div>`;
   }).join('');
