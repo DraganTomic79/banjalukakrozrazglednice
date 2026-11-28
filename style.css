@@ -163,6 +163,7 @@ dl.spec{display:grid;grid-template-columns:130px 1fr;row-gap:11px;column-gap:12p
 dl.spec dt{color:var(--ink-soft);}
 dl.spec dd{margin:0;font-weight:500;}
 .transcript-box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sepia);border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--ink-soft);margin:18px 0;line-height:1.6;}
+#detailMorePeriod:not(:empty){margin-top:18px;}
 .share-row{display:flex;gap:10px;margin-top:22px;}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
 .icon-btn svg{width:16px;height:16px;}
@@ -186,25 +187,21 @@ dl.spec dd{margin:0;font-weight:500;}
 .vtl-label{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:8px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;}
 .vtl-year-line{white-space:nowrap;text-align:center;font-family:var(--serif);font-weight:600;font-size:19px;}
 .vtl-count{font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--ink-soft);}
-.vtl-cta{white-space:nowrap;font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.01em;color:var(--teal);}
-.vtl-item:hover .vtl-cta{color:var(--red);}
 @media (max-width:900px){
-  .vtl-item{grid-template-columns:1fr 40px 1fr;padding:12px 0;}
+  .vtl-item{grid-template-columns:1fr 40px 1fr;padding:7px 0;}
   .vtl-item::before{width:20px;}
   .vtl-diamond{width:150px;height:84px;}
   .vtl-year-line{font-size:14px;}
   .vtl-count{font-size:10.5px;}
-  .vtl-cta{font-size:10px;}
   .vtl-label{margin-bottom:6px;}
 }
 @media (max-width:420px){
-  .vtl-item{grid-template-columns:1fr 28px 1fr;padding:9px 0;}
+  .vtl-item{grid-template-columns:1fr 28px 1fr;padding:5px 0;}
   .vtl-item::before{width:14px;}
   .vtl-item::after{width:11px;height:11px;}
   .vtl-diamond{width:118px;height:66px;}
   .vtl-year-line{font-size:12px;}
   .vtl-count{font-size:9px;}
-  .vtl-cta{font-size:9px;}
   .vtl-label{margin-bottom:5px;gap:1px;}
 }
 
