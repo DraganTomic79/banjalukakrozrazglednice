@@ -215,13 +215,6 @@ function openDetail(id){
     ${pc.gps && pc.gps.lat ? `<dt>GPS</dt><dd>${pc.gps.lat}, ${pc.gps.lng}</dd>` : ''}
   `;
   document.getElementById('detailTranscriptWrap').innerHTML = pc.transcript ? `<div class="transcript-box">${pc.transcript}</div>` : '';
-  const moreEl = document.getElementById('detailMorePeriod');
-  if(moreEl){
-    const sameCount = pc.period ? publicList().filter(x=>x.period===pc.period && x.id!==pc.id).length : 0;
-    moreEl.innerHTML = sameCount>0
-      ? `<button class="btn ghost sm" onclick="goToGalleryByPeriod('${pc.period}')">Pogledaj još ${sameCount} razglednic${sameCount===1?'u':(sameCount%10>=2&&sameCount%10<=4&&(sameCount<10||sameCount>20)?'e':'a')} iz ovog perioda u galeriji →</button>`
-      : '';
-  }
   renderDetailMedia('front');
   showView('detail', true);
   const newHash = '#/r/'+id;

@@ -165,7 +165,6 @@ dl.spec{display:grid;grid-template-columns:130px 1fr;row-gap:11px;column-gap:12p
 dl.spec dt{color:var(--ink-soft);}
 dl.spec dd{margin:0;font-weight:500;}
 .transcript-box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sepia);border-radius:0 var(--radius) var(--radius) 0;padding:14px 16px;font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--ink-soft);margin:18px 0;line-height:1.6;}
-#detailMorePeriod:not(:empty){margin-top:18px;}
 .share-row{display:flex;gap:10px;margin-top:22px;}
 .icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
 .icon-btn svg{width:16px;height:16px;}
