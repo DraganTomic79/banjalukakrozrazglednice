@@ -261,9 +261,9 @@ function openMap(){
 function renderTimeline(){
   const list = publicList();
   const rail = document.getElementById('timelineRailFull');
-  const per = periods();
+  const per = periods().filter(p=>list.some(x=>x.period===p));
   if(!per.length){
-    rail.innerHTML = '<div class="empty-state">Dodajte razglednice u admin panelu da bi se prikazala vremenska linija.</div>';
+    rail.innerHTML = '<div class="empty-state">Dodajte javne razglednice u admin panelu da bi se prikazala vremenska linija.</div>';
     return;
   }
   rail.innerHTML = per.map(p=>{
@@ -273,10 +273,10 @@ function renderTimeline(){
     const n = items.length;
     const label = n+' razglednic'+(n===1?'a':(n%10>=2&&n%10<=4&&(n<10||n>20)?'e':'a'));
     return `<div class="vtl-item" onclick="goToGalleryByPeriod('${p}')">
-      <div class="vtl-line"><span class="vtl-dot"></span></div>
-      <div class="vtl-thumb">${thumb}</div>
-      <div class="vtl-info"><div class="vtl-year">${p}</div><div class="vtl-count">${label}</div></div>
-      <svg class="vtl-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      <div class="vtl-content">
+        <div class="vtl-diamond"><div class="vtl-diamond-mask">${thumb}</div></div>
+        <div class="vtl-info"><div class="vtl-year">${p}</div><div class="vtl-count">${label}</div></div>
+      </div>
     </div>`;
   }).join('');
 }
