@@ -178,6 +178,12 @@ let backRotation = 0;
 function openDetail(id){
   const pc = POSTCARDS.find(p=>p.id===id);
   if(!pc) return;
+  if(pc.public===false && !(auth.currentUser)){
+    history.replaceState(null,'',location.pathname+location.search);
+    showView('home');
+    alert('Ova razglednica trenutno nije javno dostupna.');
+    return;
+  }
   currentPc = pc;
   backRotation = 0;
   const c = catInfo(pc.cat);
