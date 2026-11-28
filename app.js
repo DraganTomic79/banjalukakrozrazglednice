@@ -210,6 +210,13 @@ function openDetail(id){
     ${pc.gps && pc.gps.lat ? `<dt>GPS</dt><dd>${pc.gps.lat}, ${pc.gps.lng}</dd>` : ''}
   `;
   document.getElementById('detailTranscriptWrap').innerHTML = pc.transcript ? `<div class="transcript-box">${pc.transcript}</div>` : '';
+  const moreEl = document.getElementById('detailMorePeriod');
+  if(moreEl){
+    const sameCount = pc.period ? publicList().filter(x=>x.period===pc.period && x.id!==pc.id).length : 0;
+    moreEl.innerHTML = sameCount>0
+      ? `<button class="btn ghost sm" onclick="goToGalleryByPeriod('${pc.period}')">Pogledaj još ${sameCount} razglednic${sameCount===1?'u':(sameCount%10>=2&&sameCount%10<=4&&(sameCount<10||sameCount>20)?'e':'a')} iz ovog perioda u galeriji →</button>`
+      : '';
+  }
   renderDetailMedia('front');
   showView('detail', true);
   const newHash = '#/r/'+id;
@@ -279,11 +286,13 @@ function renderTimeline(){
     const thumb = rep ? mediaFor(rep,'before') : '';
     const n = items.length;
     const label = n+' razglednic'+(n===1?'a':(n%10>=2&&n%10<=4&&(n<10||n>20)?'e':'a'));
-    return `<div class="vtl-item" onclick="goToGalleryByPeriod('${p}')">
+    const clickTarget = rep ? `openDetail('${rep.id}')` : `goToGalleryByPeriod('${p}')`;
+    return `<div class="vtl-item" onclick="${clickTarget}">
       <div class="vtl-diamond">
-        <div class="vtl-label">${p} <span class="vtl-count">(${label})</span></div>
+        <div class="vtl-label">
+          <div class="vtl-year-line">${p} <span class="vtl-count">(${label})</span></div>
+        </div>
         <div class="vtl-diamond-mask">${thumb}</div>
-        <div class="vtl-cta">Pogledaj u galeriji →</div>
       </div>
     </div>`;
   }).join('');
