@@ -166,11 +166,18 @@ function applyFilters(){
 }
 function filterByCategory(catId){
   showView('gallery');
+  document.getElementById('fSearch').value = '';
   document.getElementById('fCategory').value = catId;
   refreshPeriodLocationOptions('', '');
   applyFilters();
 }
-function onGlobalSearch(val){ showView('gallery'); document.getElementById('fSearch').value = val; applyFilters(); }
+function onGlobalSearch(val){
+  showView('gallery');
+  document.getElementById('fCategory').value = '';
+  document.getElementById('fSearch').value = val;
+  refreshPeriodLocationOptions('', '');
+  applyFilters();
+}
 
 /* ===================== DETALJI ===================== */
 let currentPc = null;
@@ -282,6 +289,9 @@ function renderTimeline(){
 }
 function goToGalleryByPeriod(period){
   showView('gallery');
+  document.getElementById('fCategory').value = '';
+  document.getElementById('fSearch').value = '';
+  refreshPeriodLocationOptions(period, '');
   document.getElementById('fPeriod').value = period;
   applyFilters();
 }
