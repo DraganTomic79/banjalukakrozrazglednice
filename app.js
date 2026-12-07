@@ -648,6 +648,28 @@ function downloadQrSvg(){
   URL.revokeObjectURL(a.href);
 }
 
+function exportAllQrCodes(){
+  const sorted = [...POSTCARDS].sort((a,b)=>(a.id||'').localeCompare(b.id||''));
+  const area = document.getElementById('qrSheetArea');
+  area.innerHTML = sorted.map(pc=>{
+    const url = detailUrlFor(pc.id);
+    const qr = qrcode(0,'M');
+    qr.addData(url);
+    qr.make();
+    return `<div class="qr-sheet-cell">
+      <div class="qr-sheet-box">${qr.createSvgTag({cellSize:4,margin:4,scalable:true})}</div>
+      <div class="qr-sheet-id">${pc.id}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('qrSheetModal').classList.add('open');
+}
+function closeQrSheet(){
+  document.getElementById('qrSheetModal').classList.remove('open');
+}
+function printQrSheet(){
+  window.print();
+}
+
 /* ===================== PRIKAZ / NAVIGACIJA ===================== */
 function toggleMobileNav(){
   const nav = document.getElementById('mainNav');

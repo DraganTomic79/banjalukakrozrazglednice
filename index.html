@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261128g">
+<link rel="stylesheet" href="style.css?v=20261207a">
 </head>
 <body>
 
@@ -173,6 +173,7 @@
     <div class="admin-note">Podaci se čuvaju u Firebase bazi (Firestore) — vidljivi svima, na svim uređajima. Slike se otpremaju na Firebase Storage i samo se njihov link čuva u bazi.</div>
     <div class="gallery-toolbar">
       <button class="btn" onclick="openAdminForm()">+ Nova razglednica</button>
+      <button class="btn ghost" onclick="exportAllQrCodes()">Izvezi sve QR kodove</button>
       <select id="adminSort" onchange="renderAdminTable()">
         <option value="id">Sortiraj: ID</option>
         <option value="title">Sortiraj: Naziv</option>
@@ -291,6 +292,19 @@
   </div>
 </div>
 
+<div class="qr-sheet-overlay" id="qrSheetModal">
+  <div class="qr-sheet-panel">
+    <button class="qr-close" onclick="closeQrSheet()" aria-label="Zatvori">✕</button>
+    <h2 style="font-size:19px;margin-bottom:4px;">Mapa QR kodova</h2>
+    <p style="font-size:13px;color:var(--ink-soft);margin-bottom:16px;">Svaka razglednica sa svojim QR kodom i ID brojem. Štampajte i isijecite po tačkastim linijama, ili sačuvajte kao PDF.</p>
+    <div class="qr-sheet-actions">
+      <button class="btn" onclick="printQrSheet()">Štampaj / Sačuvaj kao PDF</button>
+      <button class="btn ghost" onclick="closeQrSheet()">Zatvori</button>
+    </div>
+    <div class="qr-sheet-area" id="qrSheetArea"></div>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.2.0/firebase-auth-compat.js"></script>
@@ -298,6 +312,6 @@
 <script src="firebase-init.js"></script>
 <script src="qrcode.js?v=20260919a"></script>
 <script src="data.js?v=20260914a"></script>
-<script src="app.js?v=20261128d"></script>
+<script src="app.js?v=20261207a"></script>
 </body>
 </html>
