@@ -648,9 +648,15 @@ function downloadQrSvg(){
   URL.revokeObjectURL(a.href);
 }
 
+function updateQrSheetCols(){
+  const cols = document.getElementById('qrCols').value;
+  document.getElementById('qrSheetArea').style.setProperty('--qr-cols', cols);
+}
 function exportAllQrCodes(){
   const sorted = [...POSTCARDS].sort((a,b)=>(a.id||'').localeCompare(b.id||''));
   const area = document.getElementById('qrSheetArea');
+  const cols = document.getElementById('qrCols').value || '5';
+  area.style.setProperty('--qr-cols', cols);
   area.innerHTML = sorted.map(pc=>{
     const url = detailUrlFor(pc.id);
     const qr = qrcode(0,'M');
