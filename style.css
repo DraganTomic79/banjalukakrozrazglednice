@@ -246,7 +246,7 @@ dl.spec dd{margin:0;font-weight:500;}
 .qr-sheet-actions{display:flex;gap:10px;justify-content:center;margin-bottom:20px;}
 .qr-sheet-area{display:grid;grid-template-columns:repeat(var(--qr-cols,5),1fr);gap:10px;}
 .qr-sheet-cell{border:1px dashed var(--line);border-radius:4px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:3px;break-inside:avoid;}
-.qr-sheet-box{width:100%;max-width:120px;background:#fff;padding:3px;border-radius:3px;}
+.qr-sheet-box{width:100%;aspect-ratio:1/1;background:#fff;padding:3px;border-radius:3px;}
 .qr-sheet-box svg{width:100%;height:100%;display:block;}
 .qr-sheet-id{font-size:clamp(7px, calc(13px - var(--qr-cols,5) * 0.6px), 12px);font-weight:700;text-align:center;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 @media screen and (max-width:760px){.qr-sheet-area{grid-template-columns:repeat(min(3,var(--qr-cols,5)),1fr);}}
